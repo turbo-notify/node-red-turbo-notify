@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.17
+
+- The URL of a media message must be a public **https** address: the help of the Send node and the README now say so, as the API contract does.
+- The message of the error `main_number_not_paired` now says that the main WhatsApp number has not been paired yet and where to pair it. It used to say the number had lost its link.
+- Nothing else changes: the nodes, their properties and the examples are the same.
+
 ## 1.5.16
 
 - No change to the nodes or the examples. This release is published by the npm Trusted Publisher of this package, with no token and with a provenance statement: from now on every release goes out the same way, built by the Publish workflow from this repository.
