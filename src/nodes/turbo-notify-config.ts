@@ -112,7 +112,7 @@ export = function register(RED: Red): void {
       return {
         ok: true,
         state: 'no_number',
-        description: `The key works, but your WhatsApp number is not connected yet (status: ${String(number.status ?? 'unknown')}). Link it in the dashboard, under Numbers, then press Test again.`,
+        description: `The key works, but your WhatsApp number is not connected yet (status: ${String(number.status ?? 'unknown')}). Check it under Numbers in the dashboard: if it is not reconnecting on its own, connect it (Connect main number if it was never linked). Then press Test again.`,
       };
     } catch (error) {
       if (error instanceof ApiError && (error.code === 'no_main_number' || error.code === 'number_not_found' || error.code === 'not_found')) {
