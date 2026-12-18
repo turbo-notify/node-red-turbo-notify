@@ -215,6 +215,15 @@ describe('Send: errors from the API', () => {
     expect((error as ApiError).cause.description).toMatch(/Connect main number.*\/numbers/);
   });
 
+  it('a send from a number that is not connected asks to check it before connecting it', async () => {
+    const { error } = await send(
+      { payload: 'x', to: '+12025550123' },
+      {},
+      { status: 409, body: { error: 'number_not_connected' } },
+    );
+    expect((error as ApiError).cause.description).toMatch(/\/numbers.*If it is not reconnecting on its own, connect it/);
+  });
+
   it('puts the description on msg.errorDescription, which Node-RED 3 delivers too', async () => {
     const { errorMsg } = await send(
       { payload: 'x', to: '+12025550123' },

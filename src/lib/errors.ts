@@ -48,7 +48,7 @@ const DASHBOARD = 'https://dashboard.turbonotify.com';
 
 const KNOWN: Record<string, string> = {
   not_authenticated: `The API key was not accepted. A revoked or expired key never works again: create a new one under API keys in the dashboard (${DASHBOARD}/api-keys).`,
-  number_not_connected: `The WhatsApp number is not connected. Link it under Numbers in the dashboard with Connect main number, or reconnect it if it was linked before (${DASHBOARD}/numbers).`,
+  number_not_connected: `The WhatsApp number is not connected. Check its status under Numbers in the dashboard (${DASHBOARD}/numbers). If it is not reconnecting on its own, connect it (Connect main number if it was never linked), then try again.`,
   no_main_number: `No main WhatsApp number is linked yet. Link it under Numbers in the dashboard with Connect main number (${DASHBOARD}/numbers).`,
   no_main_number_configured: `No main WhatsApp number is linked yet. Link it under Numbers in the dashboard with Connect main number (${DASHBOARD}/numbers).`,
   main_number_not_paired: `The main WhatsApp number has not been paired yet. Pair it under Numbers in the dashboard (${DASHBOARD}/numbers).`,
