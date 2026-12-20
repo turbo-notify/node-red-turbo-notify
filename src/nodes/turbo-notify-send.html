@@ -95,6 +95,12 @@
       The id of an earlier message (<code>msg_...</code>) to quote. A reply goes to the chat of the quoted
       message, so To is not used.
     </dd>
+    <dt class="optional">linkPreview <span class="property-type">boolean</span></dt>
+    <dd>
+      WhatsApp shows the first link of a text as a card with its title and picture. Set it to
+      <code>false</code> to send the link as plain text, for example a one time sign in link. Text messages
+      and replies only.
+    </dd>
     <dt class="optional">idempotencyKey <span class="property-type">string</span></dt>
     <dd>
       Up to 255 plain characters that you choose, such as an order number. If a send times out and you repeat

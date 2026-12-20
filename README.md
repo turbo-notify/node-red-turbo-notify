@@ -44,6 +44,7 @@ The key is kept in the Node-RED credentials store, so it never appears in the fl
 | `msg.media` | `{ type, url, caption, filename }`. `type` is `image`, `video`, `audio`, `document` or `sticker`; `url` is a public https address. |
 | `msg.location` | `{ latitude, longitude, name, address, url }`. |
 | `msg.replyTo` | The id (`msg_...`) of an earlier message to quote. The reply goes to the chat of that message. |
+| `msg.linkPreview` | `false` sends a link as plain text. WhatsApp shows the first link of a text as a card with its title and picture, and that stays on unless you set this. Text messages and replies only. |
 | `msg.idempotencyKey` | Up to 255 plain characters. Repeating a send with the same key does not send twice. |
 
 The output is the answer of the API on `msg.payload` (`message_id`, `status`) and the message id on `msg.messageId`, so you can wire **whatsapp status** straight after it.

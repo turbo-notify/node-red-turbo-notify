@@ -100,6 +100,17 @@ export function prepareSend(msg: Msg, defaults: SendDefaults): PreparedSend {
   else if (hasLocation) content = locationContent(msg.location);
   else content = { text: requireText(msg.payload, 'msg.payload', MAX_TEXT) };
 
+  // WhatsApp shows the first link of a text as a card. Only an explicit false turns that off.
+  if (!isBlank(msg.linkPreview)) {
+    if (typeof msg.linkPreview !== 'boolean') {
+      throw new ValidationError('msg.linkPreview', 'must be true or false');
+    }
+    if (hasMedia || hasLocation) {
+      throw new ValidationError('msg.linkPreview', 'applies to text messages only');
+    }
+    if (!msg.linkPreview) content.link_preview = false;
+  }
+
   const headers: Record<string, string> = {};
   const key = idempotencyKey(msg.idempotencyKey, 'msg.idempotencyKey');
   if (key !== undefined) headers['Idempotency-Key'] = key;

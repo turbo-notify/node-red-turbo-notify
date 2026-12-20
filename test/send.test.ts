@@ -120,6 +120,23 @@ describe('Send: one request shape per kind of content', () => {
     expect(calls[0].body).toEqual({ content: { text: 'Thanks' } });
   });
 
+  it('link preview: false is sent as content.link_preview, true and unset change nothing', async () => {
+    const off = await send({ payload: 'https://example.com/login', to: '+12025550123', linkPreview: false });
+    expect(off.calls[0].body).toEqual({
+      to: { number: '+12025550123' },
+      content: { text: 'https://example.com/login', link_preview: false },
+    });
+    fake.restore();
+    await helper.unload();
+    const on = await send({ payload: 'https://example.com', to: '+12025550123', linkPreview: true });
+    expect(on.calls[0].body).toEqual({ to: { number: '+12025550123' }, content: { text: 'https://example.com' } });
+  });
+
+  it('link preview: a reply takes it too', async () => {
+    const { calls } = await send({ payload: 'https://example.com', replyTo: ID, linkPreview: false });
+    expect(calls[0].body).toEqual({ content: { text: 'https://example.com', link_preview: false } });
+  });
+
   it('idempotency: the key goes in the Idempotency-Key header, not in the body', async () => {
     const { calls } = await send({ payload: 'hi', to: '+12025550123', idempotencyKey: 'order-4711' });
     expect(calls[0].headers['Idempotency-Key']).toBe('order-4711');
@@ -145,6 +162,9 @@ describe('Send: validation fails before any request and names the property', () 
     ['group id with wrong prefix', { payload: 'x', to: { group_id: 'ct_0198d3c5a1b24d3e9f01a2b3c4d5e6f7' } }, 'msg.to.group_id'],
     ['media and location together', { to: '+12025550123', media: { type: 'image', url: 'https://example.com/a.jpg' }, location: { latitude: 1, longitude: 1 } }, 'msg.media'],
     ['latitude out of range', { to: '+12025550123', location: { latitude: 91, longitude: 0 } }, 'msg.location.latitude'],
+    ['link preview that is not a boolean', { payload: 'x', to: '+12025550123', linkPreview: 'false' }, 'msg.linkPreview'],
+    ['link preview on a location', { to: '+12025550123', location: { latitude: 1, longitude: 1 }, linkPreview: false }, 'msg.linkPreview'],
+    ['link preview on media', { to: '+12025550123', media: { type: 'image', url: 'https://example.com/a.jpg' }, linkPreview: false }, 'msg.linkPreview'],
     ['idempotency key too long', { payload: 'x', to: '+12025550123', idempotencyKey: 'k'.repeat(256) }, 'msg.idempotencyKey'],
     ['number ref that folds into another route (..)', { payload: 'x', to: '+12025550123', number: '..' }, 'msg.number'],
     ['number ref that folds into another route (.)', { payload: 'x', to: '+12025550123', number: '.' }, 'msg.number'],

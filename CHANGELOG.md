@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.18
+
+- **`msg.linkPreview` on the whatsapp send node.** WhatsApp shows the first link of a text as a card with its title and picture. That stays on. Set `msg.linkPreview` to `false` to send the link as plain text, for example a one time sign in link. It works for texts and replies, and the node refuses it on media and locations.
+- **The "number is not connected" error and the Test button ask you to check the number's status first.** Turbo Notify reconnects a number on its own, so connect it only when it is not reconnecting.
+
 ## 1.5.17
 
 - The URL of a media message must be a public **https** address: the help of the Send node and the README now say so, as the API contract does.
