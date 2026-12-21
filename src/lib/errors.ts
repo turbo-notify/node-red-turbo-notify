@@ -58,6 +58,8 @@ const KNOWN: Record<string, string> = {
   subscription_inactive: `The subscription is not active. Sort out the payment under Billing in the dashboard (${DASHBOARD}/billing).`,
   messages_quota_exceeded:
     "The message allowance of this number for the current billing cycle (one month) is used up. It starts again when the cycle turns (the date is under Billing in the dashboard) or right after a change to a bigger plan, and retrying now gives the same answer.",
+  media_quota_exceeded:
+    "The media allowance of this number for the current billing cycle (one month) is used up: the plan limits images, videos, audios, documents and stickers, and text messages can still be sent. It starts again when the cycle turns (the date is under Billing in the dashboard) or right after a change to a bigger plan, and retrying now gives the same answer.",
   contact_quota_exceeded:
     "The contact allowance of this number for the current billing cycle (one month) is used up. It starts again when the cycle turns (the date is under Billing in the dashboard) or right after a change to a bigger plan, and retrying now gives the same answer.",
   send_rate_spacing:

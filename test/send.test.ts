@@ -268,6 +268,16 @@ describe('Send: errors from the API', () => {
     expect(String(errorMsg?.errorDescription)).toMatch(/one month.*Billing in the dashboard.*bigger plan/);
   });
 
+  it('a media quota error says that texts still go, and the Catch node gets the code', async () => {
+    const { error, errorMsg } = await send(
+      { payload: 'x', to: '+12025550123' },
+      {},
+      { status: 429, body: { error: 'media_quota_exceeded' } },
+    );
+    expect(String(error)).toBe('media_quota_exceeded');
+    expect(String(errorMsg?.errorDescription)).toMatch(/text messages can still be sent.*Billing in the dashboard/);
+  });
+
   it('a 429 carries the Retry-After hint', async () => {
     const { error } = await send(
       { payload: 'x', to: '+12025550123' },
